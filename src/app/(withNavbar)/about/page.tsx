@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/moving-border";
 import { TeamGlance } from "@/components/TeamGlance";
 import Image from "next/image";
 
-// What we do section data - customize based on actual lab focus
+// What we do section data - customize based on actual organization focus
 const whatWeDo = [
 	{
 		title: "AI Research & Development",
@@ -61,10 +61,10 @@ export default function AboutUs() {
             className="text-center mt-10 sm:mt-20"
           >
             <h1 className="text-3xl sm:text-4xl md:text-6xl font-semibold mb-4 sm:mb-6 px-2">
-              About NextGen Lab
+              About Your Organization
             </h1>
             <p className="text-base sm:text-xl text-gray-300 max-w-3xl mx-auto leading-relaxed px-2">
-              We are a cutting-edge research laboratory dedicated to pushing the
+              We are a cutting-edge research organization dedicated to pushing the
               boundaries of artificial intelligence, machine learning, and
               emerging technologies to solve real-world challenges.
             </p>

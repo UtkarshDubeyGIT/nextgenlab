@@ -14,7 +14,7 @@ export const EmailTemplate: React.FC<Readonly<EmailTemplateProps>> = ({
   email,
 }) => (
   <div>
-    <p>You have received a new message from the contact form of NextGenAI Labs Website:</p>
+    <p>You have received a new message from the contact form of Your Organization Name Website:</p>
     <p>
       <strong>Name:</strong> {firstName} {LastName}
       <br />

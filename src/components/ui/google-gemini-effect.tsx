@@ -23,7 +23,7 @@ export const GoogleGeminiEffect = ({
   return (
     <div className={cn("sticky top-40", className)}>
       <p className="text-4xl md:text-8xl font-normal pb-10 text-center bg-clip-text  text-white">
-        {title || `NexGen AI Labs NSUT`}
+        {title || `Your Organization Name`}
       </p>
       <p className="text-xl md:text-4xl font-normal pb-2 pt-2 text-center bg-clip-text text-transparent bg-gradient-to-b from-neutral-400 to-neutral-200">
         {title || `Shaping Tomorrow with Intelligent Innovation`}

@@ -11,7 +11,7 @@ export async function POST(req: Request) {
 
     const { data, error } = await resend.emails.send({
       from: `${firstname} ${lastname} <onboarding@resend.dev>`,
-      to: ["utkarsh.dubey.ug23@nsut.ac.in"], // <-- your email here
+      to: ["contact@your-organization.com"], // <-- your email here
       subject: `Contact Form Submission from ${firstname} ${lastname}`,
       react: EmailTemplate({
         firstName:firstname,

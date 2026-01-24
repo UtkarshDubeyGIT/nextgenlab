@@ -39,7 +39,7 @@ const team: TeamMember[] = [
 			"Led 50+ AI research projects",
 			"Published 30+ peer-reviewed papers",
 			"Mentored 100+ students and researchers",
-			"Founded NextGen Lab initiative"
+			"Founded Your Organization initiative"
 		]
 	},
 	{

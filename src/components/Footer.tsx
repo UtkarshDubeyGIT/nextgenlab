@@ -93,14 +93,14 @@ export function Footer() {
             <div className="text-neutral-300 text-base sm:text-xl py-2 font-light">
               <div>
                 <div>
-                  <a href="nsut.ac.in">
+                  <a href="/research">
                     <div className="cursor-pointer hover:text-blue-500 pt-2">
-                      Research
+                      Projects
                     </div>
                   </a>
                 </div>
                 <div>
-                  <a href="nsut.ac.in">
+                  <a href="/about">
                     <div className="cursor-pointer hover:text-blue-500 pt-2">
                       About Us
                     </div>
@@ -108,7 +108,7 @@ export function Footer() {
                 </div>
 
                 <div>
-                  <a href="nsut.ac.in">
+                  <a href="/team">
                     <div className="cursor-pointer hover:text-blue-500 pt-2">
                       Team
                     </div>
@@ -117,7 +117,7 @@ export function Footer() {
               </div>
 
               <div>
-                <a href="nsut.ac.in">
+                <a href="/contact">
                   <div className="cursor-pointer hover:text-blue-500 pt-2">
                     Contact Us
                   </div>
@@ -133,7 +133,7 @@ export function Footer() {
             </div>
             <div className="flex flex-row  justify-start text-2xl sm:text-3xl gap-x-4 sm:gap-x-5 text-neutral-300">
               <a
-                href="https://www.facebook.com/NextGenAILabsNSUT"
+                href="https://www.facebook.com/your-organization"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="hover:text-blue-400 cursor-pointer"
@@ -141,7 +141,7 @@ export function Footer() {
                 <FaFacebook />
               </a>
               <a
-                href="https://www.linkedin.com/company/nextgenailabsnsut" // Replace with actual LinkedIn URL if different
+                href="https://www.linkedin.com/company/your-organization"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="hover:text-blue-700 cursor-pointer"
@@ -149,7 +149,7 @@ export function Footer() {
                 <FaLinkedin />
               </a>
               <a
-                href="https://www.facebook.com/NextGenAILabsNSUT"
+                href="https://www.twitter.com/your-organization"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="hover:text-white cursor-pointer"
@@ -157,7 +157,7 @@ export function Footer() {
                 <FaXTwitter />
               </a>
               <a
-                href="https://www.facebook.com/NextGenAILabsNSUT"
+                href="https://www.instagram.com/your-organization"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="hover:text-pink-600 cursor-pointer"
@@ -168,17 +168,17 @@ export function Footer() {
           </div>
         </div>
         <div className="font-sans text-2xl sm:text-4xl md:text-[7.5rem] font-semibold text-neutral-300 text-center sm:pt-10 pb-2 sm:pb-4">
-          NextGenAI Labs NSUT
+          Your Organization Name
         </div>
         <div className="flex flex-col items-center py-2 sm:py-3">
           <div className="text-neutral-400 text-sm">
-            © 2023 NextGenAI Labs NSUT. All rights reserved.
+            © 2024 Your Organization Name. All rights reserved.
           </div>
           <div className="h-[1px] w-full bg-neutral-500 "></div>
           <div>
-            <a href="nsut.ac.in">
+            <a href="#">
               <div className="cursor-pointer hover:text-blue-500 pt-4 pb-2 text-center">
-                Netaji Subhash University of Technology, New Delhi
+                Your Institution Name
               </div>
             </a>
           </div>

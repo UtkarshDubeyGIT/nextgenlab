@@ -14,7 +14,7 @@ export function Navbar() {
       icon: <IoHome  className="h-4 w-4 text-neutral-900 dark:text-white" />,
     },
     {
-      name:"Research",
+      name:"Projects",
       link: "/research",
       icon: <GrDocumentTest className="h-4 w-4 text-neutral-900 dark:text-white" />,
     },

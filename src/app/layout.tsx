@@ -17,8 +17,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "NextGenAi",
-  description: "Laboratory where the best researches happen",
+  title: "Your Organization Name",
+  description: "Organization where the best projects happen",
 };
 
 export default function RootLayout({
