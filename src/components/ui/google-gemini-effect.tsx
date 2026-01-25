@@ -12,7 +12,6 @@ const transition = {
 export const GoogleGeminiEffect = ({
   pathLengths,
   title,
-  description,
   className,
 }: {
   pathLengths: MotionValue[];
@@ -22,16 +21,19 @@ export const GoogleGeminiEffect = ({
 }) => {
   return (
     <div className={cn("sticky top-40", className)}>
-      <p className="text-4xl md:text-8xl font-normal pb-10 text-center bg-clip-text  text-white">
+      <p className="text-4xl md:text-8xl font-normal pb-10 text-center bg-clip-text text-black dark:text-white">
         {title || `Your Organization Name`}
       </p>
-      <p className="text-xl md:text-4xl font-normal pb-2 pt-2 text-center bg-clip-text text-transparent bg-gradient-to-b from-neutral-400 to-neutral-200">
+      <p className="text-xl md:text-4xl font-normal pb-2 pt-2 text-center bg-clip-text text-transparent bg-gradient-to-b from-neutral-600 to-neutral-400 dark:from-neutral-400 dark:to-neutral-200">
         {title || `Shaping Tomorrow with Intelligent Innovation`}
       </p>
       
-      <div className="w-full h-[890px] -top-36 md:-top-10 flex items-center justify-center bg-red-transparent absolute ">
-        <Link href="/research" className="font-bold bg-white rounded-full md:px-4 md:py-2 px-2 py-1 md:mt-24 mt-8 z-30 md:text-base text-black text-xs  w-fit mx-auto border-2 hover:bg-black hover:text-white transition-colors duration-300 cursor-pointer" >
+      <div className="w-full h-[890px] -top-36 md:-top-10 flex items-center justify-center gap-2 bg-red-transparent absolute ">
+        <Link href="/projects" className="font-bold bg-white dark:bg-neutral-900 rounded-full md:px-4 md:py-2 px-2 py-1 md:mt-24 mt-8 z-30 md:text-base text-black dark:text-white text-xs w-fit border-2 border-black dark:border-white hover:bg-black dark:hover:bg-white hover:text-white dark:hover:text-black transition-colors duration-300 cursor-pointer" >
           Explore Our Work
+        </Link>
+        <Link href="/community" className="font-bold bg-white dark:bg-neutral-900 rounded-full md:px-4 md:py-2 px-2 py-1 md:mt-24 mt-8 z-30 md:text-base text-black dark:text-white text-xs w-fit border-2 border-black dark:border-white hover:bg-black dark:hover:bg-white hover:text-white dark:hover:text-black transition-colors duration-300 cursor-pointer" >
+          Community
         </Link>
       </div>
       <div className="w-full h-[890px] top-50 md:top-80 flex items-center justify-center absolute">

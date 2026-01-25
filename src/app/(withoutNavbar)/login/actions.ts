@@ -15,10 +15,35 @@ export async function login(formData: FormData) {
     password: formData.get('password') as string,
   }
 
-  const { error } = await supabase.auth.signInWithPassword(data)
+  // Validate inputs
+  if (!data.email || !data.password) {
+    return { error: 'Email and password are required' }
+  }
+
+  const { data: authData, error } = await supabase.auth.signInWithPassword(data)
 
   if (error) {
-    redirect('/error')
+    // Handle specific error cases
+    if (error.message.includes('rate limit')) {
+      return { 
+        error: 'Too many login attempts. Please wait a few minutes before trying again.' 
+      }
+    }
+    
+    if (error.message.includes('Email not confirmed')) {
+      return { 
+        error: 'Please check your email and confirm your account before signing in.' 
+      }
+    }
+    
+    return { error: error.message }
+  }
+
+  // Check if user needs email confirmation
+  if (authData.user && !authData.user.email_confirmed_at) {
+    return { 
+      error: 'Please check your email and confirm your account before signing in.' 
+    }
   }
 
   revalidatePath('/', 'layout')

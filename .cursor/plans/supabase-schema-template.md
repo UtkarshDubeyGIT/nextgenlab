@@ -9,9 +9,10 @@ A simple step-by-step guide to set up your database for a project showcase and c
 Your app will have:
 - ✅ Projects showcase (research papers, software, experiments)
 - ✅ Discussion boards (Reddit-style with posts, comments, voting)
-- ✅ Team member profiles
 - ✅ Announcements
-- ✅ User roles (Admin vs Member)
+- ✅ User roles (Admin/Manager/Member)
+
+**Note:** Team members feature is NOT included. Focus is on projects and community discussions only.
 
 ---
 
@@ -29,14 +30,14 @@ Your app will have:
 
 ### Step 1: User Roles Table
 
-**What it does:** Tracks who is an admin vs regular member
+**What it does:** Tracks user roles (admin, manager, or member)
 
 **Action:** Copy and paste this into SQL Editor, then click "Run"
 
 ```sql
 CREATE TABLE user_roles (
   user_id UUID PRIMARY KEY REFERENCES auth.users(id) ON DELETE CASCADE,
-  role TEXT NOT NULL DEFAULT 'member' CHECK (role IN ('admin', 'member')),
+  role TEXT NOT NULL DEFAULT 'member' CHECK (role IN ('admin', 'manager', 'member')),
   created_at TIMESTAMPTZ DEFAULT NOW()
 );
 
@@ -238,31 +239,13 @@ CREATE INDEX idx_comment_votes_user ON comment_votes(user_id);
 
 ---
 
-### Step 8: Team Members & Announcements Tables
+### Step 8: Announcements Table
 
-**What it does:** Team profiles and org announcements
+**What it does:** Organization-wide announcements
 
 **Action:** Run this SQL
 
 ```sql
--- Team members
-CREATE TABLE team_members (
-  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-  user_id UUID UNIQUE REFERENCES auth.users(id) ON DELETE SET NULL,
-  name TEXT NOT NULL,
-  role TEXT NOT NULL,
-  bio TEXT,
-  photo_url TEXT,
-  expertise TEXT[],
-  social_linkedin TEXT,
-  social_github TEXT,
-  social_twitter TEXT,
-  is_visible BOOLEAN DEFAULT true,
-  display_order INTEGER DEFAULT 0,
-  created_at TIMESTAMPTZ DEFAULT NOW(),
-  updated_at TIMESTAMPTZ DEFAULT NOW()
-);
-
 -- Announcements
 CREATE TABLE announcements (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
@@ -274,11 +257,12 @@ CREATE TABLE announcements (
   updated_at TIMESTAMPTZ DEFAULT NOW()
 );
 
-CREATE INDEX idx_team_members_visible ON team_members(is_visible, display_order);
 CREATE INDEX idx_announcements_published ON announcements(is_published, created_at DESC);
 ```
 
-**Check:** You should now have 10 tables total. Count them in Table Editor.
+**Note:** We're skipping the `team_members` table - not needed for this template.
+
+**Check:** You should now have 9 tables total. Count them in Table Editor.
 
 ---
 
@@ -313,13 +297,15 @@ CREATE TRIGGER update_discussion_comments_updated_at
   BEFORE UPDATE ON discussion_comments FOR EACH ROW
   EXECUTE FUNCTION update_updated_at_column();
 
-CREATE TRIGGER update_team_members_updated_at
-  BEFORE UPDATE ON team_members FOR EACH ROW
-  EXECUTE FUNCTION update_updated_at_column();
+--CREATE TRIGGER update_team_members_updated_at
+--  BEFORE UPDATE ON team_members FOR EACH ROW
+-- EXECUTE FUNCTION update_updated_at_column();
 
 CREATE TRIGGER update_announcements_updated_at
   BEFORE UPDATE ON announcements FOR EACH ROW
   EXECUTE FUNCTION update_updated_at_column();
+
+-- Note: No trigger for team_members (table not needed)
 ```
 
 ---
@@ -389,8 +375,9 @@ ALTER TABLE discussion_posts ENABLE ROW LEVEL SECURITY;
 ALTER TABLE discussion_comments ENABLE ROW LEVEL SECURITY;
 ALTER TABLE post_votes ENABLE ROW LEVEL SECURITY;
 ALTER TABLE comment_votes ENABLE ROW LEVEL SECURITY;
-ALTER TABLE team_members ENABLE ROW LEVEL SECURITY;
 ALTER TABLE announcements ENABLE ROW LEVEL SECURITY;
+
+-- Note: team_members table not needed, so no RLS for it
 ```
 
 **Important:** After this, NO ONE can access data until you create policies (next step).
@@ -570,20 +557,6 @@ CREATE POLICY "Admins can manage categories"
   TO authenticated
   USING (is_admin(auth.uid()));
 
--- Team: Public read visible, admin write
-CREATE POLICY "Anyone can view visible team members"
-  ON team_members FOR SELECT
-  USING (is_visible = true);
-
-CREATE POLICY "Admins can view all team members"
-  ON team_members FOR SELECT
-  USING (is_admin(auth.uid()));
-
-CREATE POLICY "Admins can manage team members"
-  ON team_members FOR ALL
-  TO authenticated
-  USING (is_admin(auth.uid()));
-
 -- Announcements: Public read published, admin write
 CREATE POLICY "Anyone can view published announcements"
   ON announcements FOR SELECT
@@ -602,6 +575,15 @@ CREATE POLICY "Admins can manage announcements"
 CREATE POLICY "Users can view own role"
   ON user_roles FOR SELECT
   USING (user_id = auth.uid() OR is_admin(auth.uid()));
+
+-- Allow users to insert their own role during signup (only as 'member' to prevent privilege escalation)
+CREATE POLICY "Users can insert own member role"
+  ON user_roles FOR INSERT
+  TO authenticated
+  WITH CHECK (
+    user_id = auth.uid() 
+    AND role = 'member'
+  );
 
 CREATE POLICY "Admins can manage roles"
   ON user_roles FOR ALL
@@ -714,7 +696,7 @@ SELECT is_admin('YOUR_USER_ID_HERE');
 
 ## ✅ Completion Checklist
 
-- [ ] All 10 tables created
+- [ ] All 9 tables created (no team_members)
 - [ ] Triggers created (timestamp updates, vote scores)
 - [ ] RLS enabled on all tables
 - [ ] All security policies created
@@ -762,8 +744,9 @@ Once everything is set up:
 6. discussion_comments
 7. post_votes
 8. comment_votes
-9. team_members
-10. announcements
+9. announcements
+
+**Note:** team_members table is NOT included - focus is on projects and community only.
 
 **Key Functions:**
 - `is_admin(user_id)` - Check if user is admin

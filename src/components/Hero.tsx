@@ -18,7 +18,7 @@ export function Hero() {
 
   return (
     <div
-      className="h-[350vh] bg-black w-full dark:border dark:border-white/[0.1] relative pt-10 overflow-clip"
+      className="h-[350vh] bg-white dark:bg-black w-full dark:border dark:border-white/[0.1] relative pt-10 overflow-clip"
       ref={ref}
     >
       <GoogleGeminiEffect

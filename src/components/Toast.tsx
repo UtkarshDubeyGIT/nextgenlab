@@ -4,7 +4,7 @@ import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";
 
-export function Sonner(messageText: string, actionText: string) {
+export function Sonner(messageText: string) {
   return (
     <Button
       variant="outline"

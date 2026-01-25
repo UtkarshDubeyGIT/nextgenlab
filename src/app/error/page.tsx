@@ -12,7 +12,7 @@ export default function ErrorPage() {
         </svg>
       </div>
       <h1 className="text-3xl font-bold text-red-600 mb-2">Oops! Something went wrong.</h1>
-      <p className="text-gray-700 mb-6 text-center max-w-md">We're sorry, but an unexpected error has occurred. Please try again or return to the dashboard.</p>
+      <p className="text-gray-700 mb-6 text-center max-w-md">We&apos;re sorry, but an unexpected error has occurred. Please try again or return to the dashboard.</p>
       <Link href="/" className="px-6 py-2 bg-blue-600 text-white rounded hover:bg-blue-700 transition">Go to Home</Link>
     </div>
   );

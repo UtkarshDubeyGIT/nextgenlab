@@ -1,13 +1,13 @@
 import React from "react";
 
 export default function TeamProfilesEditor() {
-    
+  const teamMembers: Array<{ avatar: string; name: string; role: string; bio: string }> = []
 
   return (
     <div>
       <h2>Team Profiles</h2>
       <div style={{ display: "flex", gap: "2rem", flexWrap: "wrap" }}>
-        {teamMembers.map((member, idx) => (
+        {teamMembers.length > 0 ? teamMembers.map((member, idx) => (
           <div
             key={idx}
             style={{
@@ -34,7 +34,7 @@ export default function TeamProfilesEditor() {
             <p style={{ fontWeight: "bold", margin: 0 }}>{member.role}</p>
             <p style={{ fontSize: "0.95em", color: "#555" }}>{member.bio}</p>
           </div>
-        ))}
+        )) : <p>No team members yet.</p>}
       </div>
     </div>
   );

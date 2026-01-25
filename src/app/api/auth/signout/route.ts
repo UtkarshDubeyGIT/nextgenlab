@@ -14,7 +14,7 @@ export async function POST(req: NextRequest) {
     await supabase.auth.signOut()
   }
 
-  revalidatePath('/dashboard', 'layout')
+  revalidatePath('/', 'layout')
   return NextResponse.redirect(new URL('/login', req.url), {
     status: 302,
   })

@@ -1,24 +1,12 @@
 import React from 'react'
 import { AppSidebar } from "@/components/app-sidebar";
-import {
-  Breadcrumb,
-  BreadcrumbItem,
-  BreadcrumbLink,
-  BreadcrumbList,
-  BreadcrumbPage,
-  BreadcrumbSeparator,
-} from "@/components/ui/breadcrumb";
 import { Separator } from "@/components/ui/separator";
 import {
   SidebarInset,
   SidebarProvider,
   SidebarTrigger,
 } from "@/components/ui/sidebar";
-type EmailProps = {
-  email: string;
-};
-
-export default function Dashboarddemo( {email} : EmailProps): React.ReactElement {
+export default function Dashboarddemo(): React.ReactElement {
   return (
     <div>
       <SidebarProvider>

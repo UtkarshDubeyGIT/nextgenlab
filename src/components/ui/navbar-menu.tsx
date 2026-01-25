@@ -117,7 +117,7 @@ export const ProductItem = ({
   );
 };
 
-export const HoveredLink = ({ href, children, className = "" }: HoveredLinkProps) => {
+export const HoveredLink = ({ href, children }: HoveredLinkProps) => {
   return (
     <Link
     href={href}

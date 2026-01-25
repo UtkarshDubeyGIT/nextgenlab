@@ -1,46 +1,81 @@
-# Your Organization Name
+# Research Organization Template
 
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
-
----
-
-## 🚀 Tech Stack
-
-- **Framework:** [Next.js](https://nextjs.org) (App Router)
-- **Language:** TypeScript, React 19
-- **Styling:** Tailwind CSS 4, shadcn/ui, Aceternity UI
-- **UI Libraries:** Framer Motion, Lucide React, React Icons, Radix UI
-- **State & Animations:** motion, framer-motion
-- **Notifications:** sonner
-- **Other:** Vercel Analytics, Speed Insights
-
----
+A modern Next.js template for research organizations to showcase projects, foster community discussions, and manage content with role-based access control.
 
 ## ✨ Features
 
-- Modern, responsive UI with dark mode support
-- Animated hero and team sections
-- Interactive project carousel
-- Research areas and timeline components
-- Newsletter subscription modal with toast notifications
-- Accessible, mobile-friendly design
-- Easy navigation and social media integration
+- **Project Showcase** - Public project gallery with filtering, search, and detailed project pages
+- **Community Discussions** - Reddit-style discussion board with nested comments and voting
+- **Role-Based Access Control** - Admin, Manager, and Member roles with appropriate permissions
+- **Admin Dashboard** - Content management system for projects and user roles
+- **Responsive Design** - Modern UI with dark mode support
+- **Type-Safe** - Full TypeScript support with comprehensive type definitions
 
----
+## 🚀 Tech Stack
 
-## 📸 Screenshots
+- **Framework:** [Next.js](https://nextjs.org) 15.2.4 (App Router)
+- **Language:** TypeScript 5, React 19
+- **Database & Auth:** [Supabase](https://supabase.com)
+- **Styling:** Tailwind CSS 4, shadcn/ui, Aceternity UI
+- **UI Libraries:** Framer Motion, Lucide React, React Icons, Radix UI
+- **Notifications:** Sonner
+- **Email:** Resend (optional)
+- **Deployment:** Vercel (recommended)
 
-| Home Page |
-|-----------|
-| Home Screenshot![image](https://github.com/user-attachments/assets/e4e0db43-3411-4832-8f79-86f0593ce4d9)
-| Projects Screenshot![image](https://github.com/user-attachments/assets/b36678c6-d4bb-48d1-b139-b6181d809980)
-| Team Screenshot![image](https://github.com/user-attachments/assets/1be55d84-2b04-478d-b309-2f9a893b79c8)
+## 📋 Prerequisites
 
----
+Before you begin, ensure you have:
 
-## 🛠️ Getting Started
+- Node.js 18+ installed
+- A Supabase account ([sign up for free](https://supabase.com))
+- npm, yarn, pnpm, or bun package manager
 
-First, run the development server:
+## 🛠️ Quick Start
+
+### 1. Clone the Repository
+
+```bash
+git clone <your-repo-url>
+cd Next-ProjectSpace
+```
+
+### 2. Install Dependencies
+
+```bash
+npm install
+# or
+yarn install
+# or
+pnpm install
+```
+
+### 3. Set Up Environment Variables
+
+Copy the example environment file:
+
+```bash
+cp .env.example .env.local
+```
+
+Fill in your Supabase credentials:
+
+```env
+NEXT_PUBLIC_SUPABASE_URL=your_supabase_url
+NEXT_PUBLIC_SUPABASE_ANON_KEY=your_supabase_anon_key
+```
+
+Get these from your Supabase project: **Settings → API**
+
+### 4. Set Up Database
+
+Follow the detailed setup guide in [`docs/SETUP.md`](./docs/SETUP.md) to:
+
+1. Create all required database tables
+2. Set up Row Level Security (RLS) policies
+3. Configure authentication
+4. Add yourself as an admin user
+
+### 5. Run the Development Server
 
 ```bash
 npm run dev
@@ -48,31 +83,140 @@ npm run dev
 yarn dev
 # or
 pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 📚 Documentation
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- **[Setup Guide](./docs/SETUP.md)** - Complete database setup and configuration
+- **[Deployment Guide](./docs/DEPLOYMENT.md)** - Deploy to Vercel or other platforms
+- **[API Reference](./docs/API.md)** - API endpoints and usage
+
+## 🏗️ Project Structure
+
+```
+src/
+├── app/
+│   ├── (withNavbar)/          # Public pages
+│   │   ├── page.tsx           # Home page
+│   │   ├── projects/          # Project showcase
+│   │   ├── community/         # Discussion board
+│   │   ├── about/             # About page
+│   │   └── contact/           # Contact page
+│   ├── (withoutNavbar)/       # Auth-required pages
+│   │   ├── login/             # Login page
+│   │   ├── signup/            # Sign up page
+│   │   └── dashboard/         # User dashboard
+│   │       └── admin/         # Admin pages
+│   └── api/                   # API routes
+├── components/
+│   ├── ui/                    # shadcn/ui components
+│   ├── admin/                 # Admin components
+│   ├── community/             # Community components
+│   ├── dashboard/             # Dashboard widgets
+│   └── auth/                  # Authentication components
+└── utils/
+    ├── supabase/              # Supabase clients
+    ├── roles.ts               # Role helpers
+    ├── types.ts               # TypeScript types
+    └── constants.ts           # Application constants
+```
+
+## 🔐 User Roles
+
+The template includes three role levels:
+
+- **Admin** - Full access to all features, can manage users and projects
+- **Manager** - Can create and manage projects, moderate content
+- **Member** - Can view projects and participate in discussions
+
+See [`docs/SETUP.md`](./docs/SETUP.md) for details on setting up roles.
+
+## 🎯 Key Features
+
+### Projects
+
+- Public project showcase with filtering and search
+- Project detail pages with updates
+- Admin/Manager can create, edit, and delete projects
+- Support for research papers, software, experiments, datasets
+
+### Community
+
+- Discussion board with posts and nested comments
+- Voting system (upvote/downvote)
+- Category-based organization
+- Link discussions to projects
+
+### Dashboard
+
+- Role-based dashboard widgets
+- Project management interface
+- User role management (Admin only)
+- Statistics and analytics
+
+## 🚀 Deployment
+
+### Deploy to Vercel
+
+1. Push your code to GitHub
+2. Import your repository in [Vercel](https://vercel.com)
+3. Add environment variables in Vercel dashboard
+4. Deploy!
+
+See [`docs/DEPLOYMENT.md`](./docs/DEPLOYMENT.md) for detailed instructions.
+
+## 🔧 Development
+
+### Available Scripts
+
+```bash
+npm run dev      # Start development server
+npm run build    # Build for production
+npm run start    # Start production server
+npm run lint     # Run ESLint
+```
+
+### Type Safety
+
+The project includes comprehensive TypeScript types in `src/utils/types.ts`. Import and use them throughout your codebase:
+
+```typescript
+import { Project, DiscussionPost, UserRole } from '@/utils/types'
+```
+
+### Constants
+
+Application constants are centralized in `src/utils/constants.ts`:
+
+```typescript
+import { ROLES, PROJECT_STATUS, ROUTES } from '@/utils/constants'
+```
+
+## 🤝 Contributing
+
+Contributions are welcome! Please feel free to submit a Pull Request.
+
+## 📝 License
+
+This project is open source and available under the [MIT License](LICENSE).
+
+## 🆘 Support
+
+If you encounter any issues:
+
+1. Check the [Setup Guide](./docs/SETUP.md) for common problems
+2. Review the [API Documentation](./docs/API.md) for endpoint details
+3. Open an issue on GitHub
+
+## 🙏 Acknowledgments
+
+- [Next.js](https://nextjs.org) - The React Framework
+- [Supabase](https://supabase.com) - Open source Firebase alternative
+- [shadcn/ui](https://ui.shadcn.com) - Beautiful component library
+- [Aceternity UI](https://ui.aceternity.com) - Modern UI components
 
 ---
 
-## 📚 Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
----
-
-## 🚀 Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+**Built with ❤️ for research organizations**

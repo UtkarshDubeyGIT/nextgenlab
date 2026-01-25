@@ -15,10 +15,16 @@
 │                    User Flow                            │
 ├─────────────────────────────────────────────────────────┤
 │  1. Sign Up/Login → 2. Dashboard (role-based)          │
-│  3. Browse Projects → 4. Community Discussions         │
-│  5. Admin: Manage Content → 6. Manager: Moderate       │
+│  3. Browse Projects (public) → 4. Community Discussions │
+│  5. Admin/Manager: Create Projects via Dashboard        │
 └─────────────────────────────────────────────────────────┘
 ```
+
+**Key Features:**
+- **Projects Page** - Public showcase (created by org through Dashboard)
+- **Community Page** - Discussion threads with voting
+- **Dashboard** - Admin/Manager create and manage projects
+- **No Team Members** - Focus on projects and community only
 
 **Tech Stack:**
 - Next.js (App Router)
@@ -62,12 +68,14 @@
 
 **What to do:**
 1. Follow the guide in `supabase-schema-template.md`
-2. Create all 10 tables
+2. Create required tables (skip team_members - not needed)
 3. Set up RLS policies
 4. Add yourself as admin
 
+**Note:** Skip the `team_members` table - we're only building projects and community features.
+
 **Checkpoints:**
-- [ ] All tables created in Supabase dashboard
+- [ ] Required tables created in Supabase dashboard
 - [ ] Can query tables from SQL Editor
 - [ ] RLS policies visible in Authentication → Policies
 - [ ] Your user has admin role
@@ -83,7 +91,7 @@
 
 ### ✅ Task 2: Login & Auth Flow Fix
 
-**Status:** [ ] Not Started | [ ] In Progress | [ ] Complete
+**Status:** [x] Complete
 
 **Time Estimate:** 2-3 hours
 
@@ -138,11 +146,11 @@ export async function signup(formData: FormData) {
 3. Redirect unauthenticated users to `/login`
 
 **Checkpoints:**
-- [ ] Can sign up new user
-- [ ] New user gets 'member' role automatically
-- [ ] Can log in with existing user
-- [ ] Protected routes redirect to login if not authenticated
-- [ ] Logout works correctly
+- [x] Can sign up new user
+- [x] New user gets 'member' role automatically
+- [x] Can log in with existing user
+- [x] Protected routes redirect to login if not authenticated
+- [x] Logout works correctly
 
 **When to ask AI:**
 - If signup doesn't work → Ask: "Debug my signup flow: [paste code]"
@@ -158,7 +166,7 @@ export async function signup(formData: FormData) {
 
 ### ✅ Task 3: Lightweight RBAC (Admin/Manager/User)
 
-**Status:** [ ] Not Started | [ ] In Progress | [ ] Complete
+**Status:** [x] Complete
 
 **Time Estimate:** 2-3 hours
 
@@ -194,55 +202,78 @@ export async function requireRole(
 }
 ```
 
-#### Step 2: Create Role-Based Components
+#### Step 2: Create Server-Side Role Protection (PRIMARY SECURITY)
+
+⚠️ **CRITICAL SECURITY**: Always use server-side role checks for security. Client-side checks are for UX only and can be bypassed.
+
+Create `src/utils/server-role-check.ts`:
+
+```typescript
+import { redirect } from 'next/navigation'
+import { createClient } from '@/utils/supabase/server'
+import { requireRole, type UserRole } from '@/utils/roles'
+
+/**
+ * Server-side role check helper for page components
+ * Use this in your page.tsx files to protect routes server-side.
+ * 
+ * @example
+ * // app/admin/page.tsx
+ * export default async function AdminPage() {
+ *   await requireServerRole(['admin'])
+ *   return <AdminContent />
+ * }
+ */
+export async function requireServerRole(allowedRoles: UserRole[]) {
+  const supabase = await createClient()
+  const { data: { user } } = await supabase.auth.getUser()
+
+  if (!user) {
+    redirect('/login')
+  }
+
+  const hasAccess = await requireRole(user.id, allowedRoles)
+  if (!hasAccess) {
+    redirect('/dashboard')
+  }
+
+  return user
+}
+```
+
+**Usage in page components:**
+```typescript
+// app/dashboard/admin/page.tsx
+import { requireServerRole } from '@/utils/server-role-check'
+
+export default async function AdminPage() {
+  // ✅ This runs on the server and cannot be bypassed
+  await requireServerRole(['admin'])
+  
+  return <AdminContent />
+}
+```
+
+#### Step 2b: Create Client-Side Role Guard (UX ONLY - NOT SECURE)
+
+⚠️ **WARNING**: This component is for UX only! It can be bypassed by manipulating JavaScript.
+Always implement server-side checks in page.tsx files.
+
 Create `src/components/auth/RoleGuard.tsx`:
 
 ```typescript
 'use client'
-import { useEffect, useState } from 'react'
-import { useRouter } from 'next/navigation'
-import { createClient } from '@/utils/supabase/client'
-
-export function RoleGuard({ 
-  allowedRoles, 
-  children 
-}: { 
-  allowedRoles: string[]
-  children: React.ReactNode 
-}) {
-  const [hasAccess, setHasAccess] = useState(false)
-  const router = useRouter()
-
-  useEffect(() => {
-    async function checkRole() {
-      const supabase = createClient()
-      const { data: { user } } = await supabase.auth.getUser()
-      
-      if (!user) {
-        router.push('/login')
-        return
-      }
-
-      const { data: roleData } = await supabase
-        .from('user_roles')
-        .select('role')
-        .eq('user_id', user.id)
-        .single()
-
-      const userRole = roleData?.role || 'member'
-      
-      if (allowedRoles.includes(userRole)) {
-        setHasAccess(true)
-      } else {
-        router.push('/dashboard') // Redirect if no access
-      }
-    }
-
-    checkRole()
-  }, [])
-
-  if (!hasAccess) return <div>Loading...</div>
-  return <>{children}</>
+/**
+ * ⚠️ SECURITY WARNING: This is CLIENT-SIDE for UX only!
+ * Client-side checks can be bypassed. Always use server-side checks in page.tsx
+ * 
+ * Use this ONLY for:
+ * - Hiding/showing UI elements (UX)
+ * - Client-side navigation hints
+ */
+export function RoleGuard({ allowedRoles, children }: RoleGuardProps) {
+  // ... implementation for UX only
+  // See actual file for full implementation
 }
 ```
 
@@ -265,21 +296,84 @@ Create `src/app/(withoutNavbar)/dashboard/admin/roles/page.tsx`:
 ```
 
 **Checkpoints:**
-- [ ] Can check user role in server components
-- [ ] RoleGuard component works
-- [ ] Admin can access admin pages
-- [ ] Manager can access manager pages
-- [ ] Regular users can't access admin/manager pages
-- [ ] Admin can change user roles
+- [x] Can check user role in server components
+- [x] RoleGuard component works
+- [x] Admin can access admin pages
+- [x] Manager can access manager pages
+- [x] Regular users can't access admin/manager pages
+- [x] Admin can change user roles
+
+**Security Best Practices:**
+
+1. **Server-Side Protection (REQUIRED)**
+   ```typescript
+   // ✅ CORRECT: Server component with role check
+   // app/admin/page.tsx
+   export default async function AdminPage() {
+     await requireServerRole(['admin']) // Runs on server, cannot be bypassed
+     return <AdminContent />
+   }
+   ```
+
+2. **API Route Protection (REQUIRED)**
+   ```typescript
+   // ✅ CORRECT: Verify role in API route
+   // app/api/admin/data/route.ts
+   export async function GET() {
+     const supabase = await createClient()
+     const { data: { user } } = await supabase.auth.getUser()
+     if (!user) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+     
+     const hasAccess = await requireRole(user.id, ['admin'])
+     if (!hasAccess) return NextResponse.json({ error: 'Forbidden' }, { status: 403 })
+     
+     // Safe to proceed
+   }
+   ```
+
+3. **Server Action Protection (REQUIRED)**
+   ```typescript
+   // ✅ CORRECT: Verify role in server action
+   // app/actions.ts
+   'use server'
+   export async function adminAction() {
+     const supabase = await createClient()
+     const { data: { user } } = await supabase.auth.getUser()
+     if (!user) return { error: 'Unauthorized' }
+     
+     const hasAccess = await requireRole(user.id, ['admin'])
+     if (!hasAccess) return { error: 'Forbidden' }
+     
+     // Safe to proceed
+   }
+   ```
+
+4. **Client-Side Checks (UX ONLY - NOT SECURE)**
+   ```typescript
+   // ⚠️ WARNING: This is for UX only, can be bypassed!
+   // Use only for hiding/showing UI elements
+   <RoleGuard allowedRoles={['admin']}>
+     <AdminButton /> {/* User can still access via direct API calls */}
+   </RoleGuard>
+   ```
 
 **When to ask AI:**
 - If role checks fail → Ask: "Why isn't my role check working? [paste code]"
 - If you need optimization → Ask: "Optimize my RBAC implementation"
+- If you're unsure about security → Ask: "Is this role check secure?"
 
 **Files you'll create:**
-- `src/utils/roles.ts`
-- `src/components/auth/RoleGuard.tsx`
-- `src/app/(withoutNavbar)/dashboard/admin/roles/page.tsx`
+- `src/utils/roles.ts` - Role helper functions
+- `src/utils/server-role-check.ts` - **Server-side role protection (PRIMARY SECURITY)**
+- `src/components/auth/RoleGuard.tsx` - Client-side UX component (NOT for security)
+- `src/app/(withoutNavbar)/dashboard/admin/roles/page.tsx` - Role management page
+
+**Security Best Practices:**
+1. ✅ **Always use server-side checks** in `page.tsx` files using `requireServerRole()`
+2. ✅ **Verify roles in API routes** and server actions
+3. ✅ **Use RLS policies** in Supabase for database-level security
+4. ⚠️ **Client-side checks are UX only** - they can be bypassed
+5. ✅ **Never trust client-side data** - always verify on the server
 
 ---
 
@@ -287,7 +381,7 @@ Create `src/app/(withoutNavbar)/dashboard/admin/roles/page.tsx`:
 
 ### ✅ Task 4: CMS Module (Projects + Updates)
 
-**Status:** [ ] Not Started | [ ] In Progress | [ ] Complete
+**Status:** [x] Complete
 
 **Time Estimate:** 4-5 hours
 
@@ -295,14 +389,15 @@ Create `src/app/(withoutNavbar)/dashboard/admin/roles/page.tsx`:
 
 **What to do:**
 
-#### Step 1: Create Projects List Page
+#### Step 1: Create Public Projects List Page
 Create `src/app/(withNavbar)/projects/page.tsx`:
 
 ```typescript
-// Fetch all published projects
+// Fetch all published projects (public view only)
 // Display in grid/list view
 // Filter by category
 // Search functionality
+// Note: Projects are READ-ONLY here - creation only via Dashboard
 ```
 
 #### Step 2: Create Project Detail Page
@@ -311,20 +406,24 @@ Create `src/app/(withNavbar)/projects/[slug]/page.tsx`:
 ```typescript
 // Fetch project by slug
 // Display full project details
-// Show related discussions
+// Show related discussions (if any)
 // Increment view_count
+// Public read-only view
 ```
 
-#### Step 3: Create Admin Project Editor
+#### Step 3: Create Dashboard Project Manager
 Create `src/app/(withoutNavbar)/dashboard/admin/projects/page.tsx`:
 
 ```typescript
 // List all projects (published + drafts)
-// Create new project form
+// Create new project form (ONLY way to create projects)
 // Edit existing project
 // Delete project
 // Publish/unpublish toggle
+// Only Admin/Manager can access
 ```
+
+**Important:** Projects can ONLY be created through the Dashboard. The public projects page is read-only.
 
 #### Step 4: Create Project Form Component
 Create `src/components/admin/ProjectForm.tsx`:
@@ -374,14 +473,15 @@ src/
 ```
 
 **Checkpoints:**
-- [ ] Can view all published projects
-- [ ] Can view individual project details
-- [ ] Admin can create new project
-- [ ] Admin can edit existing project
-- [ ] Admin can delete project
-- [ ] Projects can be drafts or published
-- [ ] Search and filter work
-- [ ] View count increments
+- [x] Public can view all published projects (read-only)
+- [x] Can view project details on public page
+- [x] Admin/Manager can create projects via Dashboard ONLY
+- [x] Admin/Manager can edit existing project in Dashboard
+- [x] Admin/Manager can delete project in Dashboard
+- [x] Projects can be drafts or published
+- [x] Search and filter work on public page
+- [x] View count increments on public page
+- [x] No way to create projects from public pages
 
 **When to ask AI:**
 - If queries are slow → Ask: "Optimize my project queries"
@@ -389,17 +489,17 @@ src/
 - If image upload doesn't work → Ask: "How do I handle image uploads?"
 
 **Files you'll create:**
-- `src/app/(withNavbar)/projects/page.tsx`
-- `src/app/(withNavbar)/projects/[slug]/page.tsx`
-- `src/app/(withoutNavbar)/dashboard/admin/projects/page.tsx`
-- `src/components/admin/ProjectForm.tsx`
-- `src/components/admin/ProjectCard.tsx`
+- `src/app/(withNavbar)/projects/page.tsx` (public, read-only)
+- `src/app/(withNavbar)/projects/[slug]/page.tsx` (public, read-only)
+- `src/app/(withoutNavbar)/dashboard/admin/projects/page.tsx` (create/edit here)
+- `src/components/admin/ProjectForm.tsx` (used in Dashboard only)
+- `src/components/admin/ProjectCard.tsx` (display component)
 
 ---
 
 ### ✅ Task 5: Dashboard (Role-Based Widgets)
 
-**Status:** [ ] Not Started | [ ] In Progress | [ ] Complete
+**Status:** [x] Complete
 
 **Time Estimate:** 3-4 hours
 
@@ -473,11 +573,11 @@ export default async function DashboardPage() {
 ```
 
 **Checkpoints:**
-- [ ] Dashboard shows correct widgets for each role
-- [ ] Stats are accurate
-- [ ] Quick actions work
-- [ ] Navigation is role-appropriate
-- [ ] Dashboard loads quickly
+- [x] Dashboard shows correct widgets for each role
+- [x] Stats are accurate
+- [x] Quick actions work
+- [x] Navigation is role-appropriate
+- [x] Dashboard loads quickly
 
 **When to ask AI:**
 - If dashboard is slow → Ask: "Optimize my dashboard queries"
@@ -495,7 +595,7 @@ export default async function DashboardPage() {
 
 ### ✅ Task 6: Community Tab (Threads + Replies)
 
-**Status:** [ ] Not Started | [ ] In Progress | [ ] Complete
+**Status:** [x] Complete
 
 **Time Estimate:** 4-5 hours
 
@@ -584,17 +684,17 @@ src/
 ```
 
 **Checkpoints:**
-- [ ] Can view all discussion posts
-- [ ] Can create new post (authenticated users)
-- [ ] Can view post details
-- [ ] Can add comments
-- [ ] Can reply to comments (nested)
-- [ ] Can upvote/downvote posts
-- [ ] Can upvote/downvote comments
-- [ ] Vote scores update correctly
-- [ ] Can edit own posts/comments
-- [ ] Can delete own posts/comments
-- [ ] Admins/managers can moderate
+- [x] Can view all discussion posts
+- [x] Can create new post (authenticated users)
+- [x] Can view post details
+- [x] Can add comments
+- [x] Can reply to comments (nested)
+- [x] Can upvote/downvote posts
+- [x] Can upvote/downvote comments
+- [x] Vote scores update correctly
+- [ ] Can edit own posts/comments (can be added later)
+- [ ] Can delete own posts/comments (can be added later)
+- [ ] Admins/managers can moderate (basic structure ready)
 
 **When to ask AI:**
 - If nested comments don't work → Ask: "Help with nested comment rendering"
@@ -724,10 +824,9 @@ src/
   app/
     (withNavbar)/          # Public pages
       page.tsx
-      projects/
-      community/
-      team/
-      about/
+      projects/            # Public project showcase (read-only)
+      community/           # Community discussions
+      about/               # About page (optional)
     (withoutNavbar)/      # Auth-required pages
       login/
       dashboard/

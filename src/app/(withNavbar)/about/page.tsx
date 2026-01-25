@@ -2,11 +2,8 @@
 import React from "react";
 import { motion } from "framer-motion";
 import { HoverEffect } from "@/components/ui/card-hover-effect";
-import { BackgroundGradient } from "@/components/ui/background-gradient";
 import { TimelineDemo } from "@/components/Timeline";
-import { Button } from "@/components/ui/moving-border";
 import { TeamGlance } from "@/components/TeamGlance";
-import Image from "next/image";
 
 // What we do section data - customize based on actual organization focus
 const whatWeDo = [
