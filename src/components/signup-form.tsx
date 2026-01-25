@@ -13,6 +13,7 @@ import {
 import { Input } from "@/components/ui/input";
 import { signup } from "@/app/(withoutNavbar)/signup/actions";
 import { useState } from "react";
+import Image from "next/image";
 import { Eye, EyeOff } from "lucide-react";
 
 export function SignupForm({
@@ -170,10 +171,11 @@ export function SignupForm({
             </FieldGroup>
           </form>
           <div className="bg-muted relative hidden md:block">
-            <img
+            <Image
               src="/signup.webp"
               alt="Signup Image"
-              className="absolute inset-0 h-full w-full object-cover dark:brightness-[0.2] dark:grayscale"
+              fill
+              className="object-cover dark:brightness-[0.2] dark:grayscale"
             />
           </div>
         </CardContent>

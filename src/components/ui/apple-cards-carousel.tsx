@@ -41,11 +41,11 @@ type Card = {
   content: React.ReactNode;
 };
 
-interface ImageProps extends React.ImgHTMLAttributes<HTMLImageElement> {
+interface ImageProps extends Omit<React.ComponentProps<typeof Image>, 'src' | 'alt' | 'width' | 'height'> {
   src: string;
   alt?: string;
-  height?: number | string;
-  width?: number | string;
+  height?: number;
+  width?: number;
   className?: string;
 }
 
@@ -291,6 +291,8 @@ export const BlurImage = ({
   
   // Use fill if width/height not provided (for absolute positioned images)
   if (!width || !height) {
+    // Exclude width and height from rest to avoid conflicts
+    const { width: _, height: __, ...restProps } = rest as { width?: unknown; height?: unknown; [key: string]: unknown };
     return (
       <Image
         fill
@@ -302,10 +304,13 @@ export const BlurImage = ({
         onLoad={() => setLoading(false)}
         src={src as string}
         alt={alt ? alt : "Background of a beautiful view"}
-        {...rest}
+        {...restProps}
       />
     );
   }
+  
+  // Exclude width and height from rest to avoid conflicts
+  const { width: _, height: __, ...restProps } = rest as { width?: unknown; height?: unknown; [key: string]: unknown };
   
   return (
     <Image
@@ -319,7 +324,7 @@ export const BlurImage = ({
       width={width}
       height={height}
       alt={alt ? alt : "Background of a beautiful view"}
-      {...rest}
+      {...restProps}
     />
   );
 };

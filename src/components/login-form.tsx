@@ -14,6 +14,7 @@ import { Input } from "@/components/ui/input"
 import { login } from "@/app/(withoutNavbar)/login/actions"
 import { useState } from "react"
 import Link from "next/link"
+import Image from "next/image"
 import { Eye, EyeOff } from "lucide-react"
 
 export function LoginForm({
@@ -158,10 +159,11 @@ export function LoginForm({
             </FieldGroup>
           </form>
           <div className="bg-muted relative hidden md:block">
-            <img
+            <Image
               src="/signup.webp"
               alt="Login"
-              className="absolute inset-0 h-full w-full object-cover dark:brightness-[0.2] dark:grayscale"
+              fill
+              className="object-cover dark:brightness-[0.2] dark:grayscale"
             />
           </div>
         </CardContent>

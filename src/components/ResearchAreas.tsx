@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import React from 'react'
+import Image from 'next/image'
 import { FaArrowRightLong } from "react-icons/fa6";
 
 const ResearchAreas = () => {
@@ -63,7 +64,7 @@ const ResearchAreas = () => {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
             {researchAreascontent.map((area, index) => (
                 <div key={index} className="bg-neutral-100 dark:bg-neutral-800 rounded-lg p-4 sm:p-6 flex flex-col ">
-                  <img src={area.logo} alt={`${area.title} logo`} className="h-12 w-12 sm:h-16 sm:w-16"/>
+                  <Image src={area.logo} alt={`${area.title} logo`} width={64} height={64} className="h-12 w-12 sm:h-16 sm:w-16"/>
                   <h2 className='text-lg sm:text-xl md:text-2xl text-black dark:text-neutral-200 font-semibold'>{area.title}</h2>
                   <p className='text-base sm:text-lg text-neutral-700 dark:text-neutral-400'>{area.description}</p>
                 </div>

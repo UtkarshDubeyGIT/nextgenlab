@@ -1,4 +1,5 @@
 import React from "react";
+import Image from "next/image";
 
 export default function TeamProfilesEditor() {
   const teamMembers: Array<{ avatar: string; name: string; role: string; bio: string }> = []
@@ -19,12 +20,12 @@ export default function TeamProfilesEditor() {
               background: "#fafafa",
             }}
           >
-            <img
+            <Image
               src={member.avatar}
               alt={member.name}
+              width={80}
+              height={80}
               style={{
-                width: "80px",
-                height: "80px",
                 borderRadius: "50%",
                 objectFit: "cover",
                 marginBottom: "0.5rem",
