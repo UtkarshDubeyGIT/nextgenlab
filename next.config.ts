@@ -7,7 +7,20 @@ const nextConfig: NextConfig = {
     // ignoreDuringBuilds: true,
   },
   images: {
-    domains: ["assets.aceternity.com"],
+    remotePatterns: [
+      {
+        protocol: "https",
+        hostname: "assets.aceternity.com",
+      },
+      {
+        protocol: "https",
+        hostname: "images.unsplash.com",
+      },
+      {
+        protocol: "https",
+        hostname: "plus.unsplash.com",
+      },
+    ],
   },
 };
 

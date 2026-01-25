@@ -1,5 +1,6 @@
 "use client";
 import React from "react";
+import Image from "next/image";
 import { Github, Linkedin, Twitter } from "lucide-react";
 
 interface TeamMember {
@@ -191,11 +192,11 @@ export default function TeamPage() {
           <div className="grid md:grid-cols-2 gap-12 items-center">
             <div className="relative flex justify-center items-center">
               <div className="aspect-square relative overflow-hidden rounded-full shadow-2xl h-[20rem] w-[20rem]">
-                <img
+                <Image
                   src={head.photo}
                   alt={head.name}
-                  loading="lazy"
-                  className="w-full h-full object-cover mx-auto"
+                  fill
+                  className="object-cover mx-auto"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent" />
               </div>
@@ -273,11 +274,12 @@ export default function TeamPage() {
               key={idx}
               className="bg-white dark:bg-neutral-800 rounded-xl shadow-md dark:shadow-neutral-900/50 flex flex-col justify-between items-center p-4 sm:p-6 hover:shadow-lg dark:hover:shadow-neutral-900 transition-shadow duration-200 w-full min-h-[370px] sm:min-h-[400px]"
             >
-              <img
+              <Image
                 src={member.photo}
                 alt={member.name}
+                width={96}
+                height={96}
                 className="w-20 h-20 sm:w-24 sm:h-24 rounded-full object-cover mb-3 sm:mb-4 border-4 border-neutral-100 dark:border-neutral-700 shadow"
-                loading="lazy"
               />
               <div className="flex-1 flex flex-col items-center w-full">
                 <h3 className="text-base sm:text-lg font-bold text-neutral-900 dark:text-white text-center mb-1">

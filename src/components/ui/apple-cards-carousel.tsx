@@ -7,6 +7,7 @@ import React, {
   useContext,
   useCallback,
 } from "react";
+import Image from "next/image";
 import {
   IconArrowNarrowLeft,
   IconArrowNarrowRight,
@@ -287,8 +288,27 @@ export const BlurImage = ({
   ...rest
 }: ImageProps) => {
   const [isLoading, setLoading] = useState(true);
+  
+  // Use fill if width/height not provided (for absolute positioned images)
+  if (!width || !height) {
+    return (
+      <Image
+        fill
+        className={cn(
+          "h-full w-full transition duration-300",
+          isLoading ? "blur-sm" : "blur-0",
+          className,
+        )}
+        onLoad={() => setLoading(false)}
+        src={src as string}
+        alt={alt ? alt : "Background of a beautiful view"}
+        {...rest}
+      />
+    );
+  }
+  
   return (
-    <img
+    <Image
       className={cn(
         "h-full w-full transition duration-300",
         isLoading ? "blur-sm" : "blur-0",
@@ -298,8 +318,6 @@ export const BlurImage = ({
       src={src as string}
       width={width}
       height={height}
-      loading="lazy"
-      decoding="async"
       alt={alt ? alt : "Background of a beautiful view"}
       {...rest}
     />
