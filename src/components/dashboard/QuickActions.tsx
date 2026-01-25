@@ -1,6 +1,6 @@
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
-import { Plus, Users, FileText, MessageSquare, Settings } from 'lucide-react'
+import { Plus, Users, FileText, MessageSquare, Settings, Megaphone } from 'lucide-react'
 import Link from 'next/link'
 import type { UserRole } from '@/utils/roles'
 
@@ -15,6 +15,12 @@ export function QuickActions({ role }: QuickActionsProps) {
       icon: Plus,
       href: '/dashboard/admin/projects',
       description: 'Add a new project',
+    },
+    {
+      label: 'Manage Announcements',
+      icon: Megaphone,
+      href: '/dashboard/admin/announcements',
+      description: 'Create and manage announcements',
     },
     {
       label: 'Manage Users',
@@ -82,7 +88,7 @@ export function QuickActions({ role }: QuickActionsProps) {
         </CardTitle>
       </CardHeader>
       <CardContent>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div className={`grid grid-cols-1 md:grid-cols-3 ${role === 'admin' ? 'lg:grid-cols-4' : ''} gap-4`}>
           {actions.map((action) => {
             const Icon = action.icon
             return (
