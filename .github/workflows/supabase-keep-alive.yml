@@ -1,0 +1,14 @@
+name: Supabase Keep Alive
+
+on:
+  schedule:
+    - cron: "0 0,12 * * *"   # Twice daily (UTC)
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping Supabase keep-alive endpoint
+        run: |
+          curl -f https://next-projectspace.dubey.tech/api/keep-alive
